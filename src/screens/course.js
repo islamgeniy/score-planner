@@ -4,7 +4,7 @@ import { KINDS, courseTotals, dueTime, expected, itemPoints, letterRange, needed
 import { change, courseIn, findCourse, getState, itemIn, now, redraw, termOf } from '../app.js';
 import { bold, h, icon, options } from '../dom.js';
 import { deleteItem, editCourse, editCutoffs, editItem, joinDue } from '../dialogs.js';
-import { clock, daysBetween, fromDay, plural, range, short, shortDay, tenth, weekday, whole } from '../format.js';
+import { clock, daysBetween, examWeeks, plural, range, short, shortDay, tenth, weekday, whole } from '../format.js';
 import { ladder } from '../ladder.js';
 import { button, header, mini, ui } from '../ui.js';
 import { absencesText, doneWord, goalOf, groupName, isOpen, shade, whatToFillIn } from '../words.js';
@@ -96,8 +96,8 @@ function dueWords(item, term) {
     return isOpen(item) ? shortDay(at) : shortDay(at).slice(4);
   }
   if (item.kind === 'Attendance') return 'End of term';
-  if (item.kind === 'Final' && term.finalsStart) return range(fromDay(term.finalsStart), fromDay(term.finalsEnd ?? term.finalsStart));
-  return 'No date';
+  const exams = examWeeks(term).find((e) => e.kind === item.kind);
+  return exams ? range(exams.from, exams.to) : 'No date';
 }
 
 function scoreChip(course, item) {

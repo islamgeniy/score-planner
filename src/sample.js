@@ -6,6 +6,7 @@ import { addDays, daysBetween, fromDay } from './format.js';
 import { dayKey } from './store.js';
 
 const START = -58; // so that today is in week 9
+const MIDTERMS = -9;
 const FINALS = 40;
 const LAB = 100 / 140; // seven labs share 5%
 
@@ -67,7 +68,7 @@ export function sampleState(now) {
   const day = (days) => dayKey(addDays(now, days));
   const active = {
     id: 'sample-term', name: current, start: day(START), weeks: 15,
-    finalsStart: day(FINALS), finalsEnd: day(FINALS + 4), archived: false,
+    midtermsStart: day(MIDTERMS), midtermsEnd: day(MIDTERMS + 4), finalsStart: day(FINALS), finalsEnd: day(FINALS + 4), archived: false,
     courses: COURSES.map((row) => sampleCourse(row, day, now)),
   };
   const past = [pastTerm('sample-past-1', first, PAST[0]), pastTerm('sample-past-2', previous, PAST[1])];
@@ -93,7 +94,7 @@ function sampleCourse([code, name, credits, goalLetter, target, items], day, now
 function pastTerm(id, name, courses) {
   const parts = [['Midterm', 'Midterm', 35], ['Final', 'Final', 35], ['Assignments', 'Assignment', 20], ['Attendance', 'Attendance', 10]];
   return {
-    id, name, start: null, weeks: 15, finalsStart: null, finalsEnd: null, archived: true,
+    id, name, start: null, weeks: 15, midtermsStart: null, midtermsEnd: null, finalsStart: null, finalsEnd: null, archived: true,
     courses: courses.map(([code, courseName, credits, letter, ...scores]) => ({
       id: `${id}-${code}`, code, name: courseName, credits, letter, goalLetter: null, target: null,
       cutoffs: { source: 'none', label: '', lines: {} }, classes: null,
@@ -123,7 +124,7 @@ export function movedSample(state, now) {
   const copy = structuredClone(state);
   const moved = copy.terms.find((t) => t.id === 'sample-term');
   const move = (date) => date && dayKey(addDays(fromDay(date.slice(0, 10)), shift)) + date.slice(10);
-  for (const key of ['start', 'finalsStart', 'finalsEnd']) moved[key] = move(moved[key]);
+  for (const key of ['start', 'midtermsStart', 'midtermsEnd', 'finalsStart', 'finalsEnd']) moved[key] = move(moved[key]);
   for (const item of moved.courses.flatMap((course) => course.items)) item.due = move(item.due);
   return copy;
 }

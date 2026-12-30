@@ -39,7 +39,7 @@ const course = (items, extra = {}) => freeze({
   cutoffs: { source: 'none', label: '', lines: {} }, classes: null, items, ...extra,
 });
 const term = (courses, extra = {}) => freeze({
-  id: 't1', name: 'Invented term', start: '2030-03-04', weeks: 15, finalsStart: null, finalsEnd: null, archived: false, courses, ...extra,
+  id: 't1', name: 'Invented term', start: '2030-03-04', weeks: 15, midtermsStart: null, midtermsEnd: null, finalsStart: null, finalsEnd: null, archived: false, courses, ...extra,
 });
 const SETTINGS = freeze({
   gpaGoal: 4, cutoffMargin: 6, trackMargin: 5, lastBackup: null,

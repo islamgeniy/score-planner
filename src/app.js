@@ -74,7 +74,7 @@ export const courseIn = (copy, id) => copy.terms.flatMap((term) => term.courses)
 export const itemIn = (copy, courseId, itemId) => courseIn(copy, courseId).items.find((item) => item.id === itemId);
 
 export const newTerm = (fields) => ({
-  id: newId(), name: '', start: null, weeks: 15, finalsStart: null, finalsEnd: null, archived: false, courses: [], ...fields,
+  id: newId(), name: '', start: null, weeks: 15, midtermsStart: null, midtermsEnd: null, finalsStart: null, finalsEnd: null, archived: false, courses: [], ...fields,
 });
 export const newCourse = (fields) => ({
   id: newId(), code: '', name: '', credits: 3, letter: null, goalLetter: null, target: null,

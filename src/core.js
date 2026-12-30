@@ -652,6 +652,8 @@ function readTerm(term) {
     name: term.name,
     start: readDate(term.start, where),
     weeks: readNumber(term.weeks ?? 15, where, 'weeks', 1),
+    midtermsStart: readDate(term.midtermsStart, where),
+    midtermsEnd: readDate(term.midtermsEnd, where),
     finalsStart: readDate(term.finalsStart, where),
     finalsEnd: readDate(term.finalsEnd, where),
     archived: readFlag(term.archived, where, 'archived'),

@@ -5,7 +5,7 @@ import { h, append, download, options } from './dom.js';
 import {
   activeTerm, change, courseCode, courseIn, getState, isSample, itemIn, newCourse, newItem, newTerm, now, removeSample, termIn,
 } from './app.js';
-import { addDays, dueText, fromDay, plural, short, shortDay } from './format.js';
+import { addDays, dueText, examWeeks, fromDay, plural, short, shortDay } from './format.js';
 import { ui } from './ui.js';
 import { isOpen, isTaken } from './words.js';
 
@@ -114,12 +114,16 @@ export function editTerm(term) {
       { name: 'name', label: 'Name', type: 'text', value: term?.name, required: true, wide: true, hint: 'For example Spring 2027' },
       { name: 'start', label: 'First day', type: 'date', value: term?.start },
       { name: 'weeks', label: 'Weeks', type: 'number', value: number(term?.weeks ?? 15), required: true, above: 0, most: 60, whole: true },
+      { name: 'midtermsStart', label: 'Midterms start', type: 'date', value: term?.midtermsStart },
+      { name: 'midtermsEnd', label: 'Midterms end', type: 'date', value: term?.midtermsEnd },
       { name: 'finalsStart', label: 'Finals start', type: 'date', value: term?.finalsStart },
       { name: 'finalsEnd', label: 'Finals end', type: 'date', value: term?.finalsEnd },
     ],
     onSubmit: (values) => {
-      if (values.finalsStart && values.finalsEnd && values.finalsEnd < values.finalsStart) {
-        return { field: 'finalsEnd', message: 'The finals cannot end before they start.' };
+      for (const exams of ['midterms', 'finals']) {
+        const [start, end] = [values[`${exams}Start`], values[`${exams}End`]];
+        if (end && !start) return { field: `${exams}Start`, message: `Add the first day of the ${exams} too.` };
+        if (end && end < start) return { field: `${exams}End`, message: `The ${exams} cannot end before they start.` };
       }
       if (isNew) {
         change(`Created ${values.name}.`, (copy) => {
@@ -277,7 +281,8 @@ const SESSIONS = [14, 10, 7, 4, 2, 1]; // days before
 // Sets the date of an item and puts work sessions before it into a calendar file.
 export function planWork(course, item) {
   const term = getState().terms.find((t) => t.courses.some((c) => c.id === course.id));
-  const [day, time] = (item.due ?? (item.kind === 'Final' ? term.finalsStart : null) ?? '').split('T');
+  const exams = examWeeks(term).find((e) => e.kind === item.kind);
+  const [day, time] = (item.due ?? exams?.start ?? '').split('T');
   const hour = getState().settings.reminders.hour;
   const word = isTaken(item) ? 'Revision' : 'Work';
   const box = h('div', { class: 'wide-field sessions' });
@@ -286,7 +291,7 @@ export function planWork(course, item) {
     title: `Plan ${word.toLowerCase()} for ${courseCode(course)}, ${item.name}`,
     submit: 'Save plan',
     fields: [
-      { name: 'day', label: 'Date', type: 'date', value: day, required: true, hint: item.due || !day ? null : 'The first day of finals. Change it once you know.' },
+      { name: 'day', label: 'Date', type: 'date', value: day, required: true, hint: item.due || !day ? null : `The first day of ${exams.name.toLowerCase()}. Change it once you know.` },
       { name: 'time', label: 'Time', type: 'time', value: time },
     ],
     onSubmit: (values) => {

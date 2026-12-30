@@ -236,8 +236,8 @@ section.side { display: block; }
 .stack { display: grid; gap: 24px; }
 .x .group th { height: 38px; background: var(--head); }
 .x .group.on th { background: var(--row-on); }
-.group .cs, .group .finals { margin-left: 12px; font-weight: 500; }
-.group .finals { color: var(--red-text); }
+.group .cs, .group .exams { margin-left: 12px; font-weight: 500; }
+.group .exams { color: var(--red-text); }
 .plan td.what { font-weight: 600; overflow-wrap: anywhere; }
 .plan .tag { width: 90px; }
 .plan .tag a { text-decoration: none; }

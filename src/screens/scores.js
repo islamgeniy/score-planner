@@ -4,7 +4,7 @@ import { courseTotals, gains, gpa, parseNumber, tasks, weekOf } from '../core.js
 import { activeTerm, change, courseCode, courseIn, getState, itemIn, now, redraw } from '../app.js';
 import { bold, h, icon, replace } from '../dom.js';
 import { addScore, editCourse, planWork } from '../dialogs.js';
-import { daysBetween, dueSoonText, fromDay, listText, plural, points, short, tenth, whole } from '../format.js';
+import { daysBetween, dueSoonText, examWeeks, listText, plural, points, short, tenth, whole } from '../format.js';
 import { button, header, mini, ui } from '../ui.js';
 import {
   absencesText, asPercent, describeItem, doneWord, goalOf, isFinished, isOpen, isTaken, needWords, percentOf, shade, whatToFillIn,
@@ -45,10 +45,10 @@ function scoresHeader(term) {
   const about = [];
   const time = [];
   if (week !== null) time.push(week === 0 ? 'Not started yet' : `Week ${week} of ${term.weeks}`);
-  if (term.finalsStart) {
-    const days = daysBetween(today, fromDay(term.finalsStart));
-    if (days > 0) time.push(['Finals start in ', bold(plural(days, 'day'))]);
-    else if (!term.finalsEnd || daysBetween(today, fromDay(term.finalsEnd)) >= 0) time.push(bold('Finals are on'));
+  const next = examWeeks(term).find((exams) => daysBetween(today, exams.to) >= 0); // midterms first, then finals
+  if (next) {
+    const days = daysBetween(today, next.from);
+    time.push(days > 0 ? [`${next.name} start in `, bold(plural(days, 'day'))] : bold(`${next.name} are on`));
   }
   if (time.length > 0) about.push(time.map((words, i) => [i > 0 && '. ', words]));
   about.push(['Goal GPA ', bold(goal.toFixed(2)), gpaWords(term.courses)]);

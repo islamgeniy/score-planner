@@ -31,7 +31,7 @@ Look: `design/A-score-table-home.png` and `-course.png` are the approved design.
 State  = { version: 1, activeTerm: id|null, terms: [Term], settings: Settings }
 Settings = { gpaGoal: 4.0, cutoffMargin: 6, trackMargin: 5, lastBackup: iso|null,
              reminders: { exam: [14, 7, 1], assignment: [3, 1], quiz: [3, 1], hour: 18, sameDay: true } }  // days before
-Term   = { id, name, start: 'YYYY-MM-DD'|null, weeks: 15, finalsStart: date|null, finalsEnd: date|null, archived: false, courses: [Course] }
+Term   = { id, name, start: 'YYYY-MM-DD'|null, weeks: 15, midtermsStart: date|null, midtermsEnd: date|null, finalsStart: date|null, finalsEnd: date|null, archived: false, courses: [Course] }
 Course = { id, code, name, credits, letter: null|'A+'..'F', goalLetter: null|letter, target: null|number,
            cutoffs: { source: 'none'|'announced'|'earlier'|'other', label: '', lines: { 'A+': 73, ... } },
            classes: null | { total, missed, failShare: 0.25 }, items: [Item] }

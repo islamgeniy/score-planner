@@ -376,7 +376,7 @@ test('reminders are in the future, sorted, unique, before the due moment', () =>
   const stillDue = (i) => i.score === null || ref.item(i).open > E || (i.partial !== null && i.partial.of === null);
   const r = random(60);
   for (let n = 0; n < 200; n += 1) {
-    const term = freeze({ id: 't', name: 'T', start: '2030-03-04', weeks: 15, finalsStart: null, finalsEnd: null, archived: false, courses: [makeCourse(r, 'a'), makeCourse(r, 'b')] });
+    const term = freeze({ id: 't', name: 'T', start: '2030-03-04', weeks: 15, midtermsStart: null, midtermsEnd: null, finalsStart: null, finalsEnd: null, archived: false, courses: [makeCourse(r, 'a'), makeCourse(r, 'b')] });
     const now = new Date(2030, r.int(1, 5), r.int(1, 28), r.int(0, 23), 5);
     const list = core.reminders(term, settings, now);
     const items = new Map(term.courses.flatMap((c) => c.items.map((i) => [i.id, i])));
@@ -424,7 +424,7 @@ test('validate returns an equal state after a JSON round trip', () => {
   for (let n = 0; n < 200; n += 1) {
     const state = {
       version: 1, activeTerm: 't', settings: { gpaGoal: 4, cutoffMargin: 6, trackMargin: 5, lastBackup: null, reminders: { exam: [14, 7, 1], assignment: [3, 1], quiz: [3, 1], hour: 18, sameDay: true } },
-      terms: [{ id: 't', name: 'T', start: '2030-03-04', weeks: 15, finalsStart: '2030-06-17', finalsEnd: null, archived: false, courses: [makeCourse(r, 'a', { bonus: true, provisional: true }), makeCourse(r, 'b')] }],
+      terms: [{ id: 't', name: 'T', start: '2030-03-04', weeks: 15, midtermsStart: '2030-04-22', midtermsEnd: '2030-04-26', finalsStart: '2030-06-17', finalsEnd: null, archived: false, courses: [makeCourse(r, 'a', { bonus: true, provisional: true }), makeCourse(r, 'b')] }],
     };
     const result = core.validate(freeze(JSON.parse(JSON.stringify(state))));
     assert.equal(result.ok, true, result.error);

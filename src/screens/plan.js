@@ -3,7 +3,7 @@
 import { EPS, dueTime, itemPoints, weekOf } from '../core.js';
 import { activeTerm, change, courseCode, itemIn, now, redraw } from '../app.js';
 import { drawing, h, icon } from '../dom.js';
-import { addDays, daysBetween, dueText, fromDay, plural, points, range, short } from '../format.js';
+import { addDays, daysBetween, dueText, examWeeks, fromDay, plural, points, range, short } from '../format.js';
 import { editTerm, joinDue } from '../dialogs.js';
 import { button, header, mini, noTerm, ui } from '../ui.js';
 import { doneWord } from '../words.js';
@@ -49,13 +49,13 @@ function aboutTerm(term, todo) {
   return words.join('. ');
 }
 
-// The weeks from now to the end of the term, each with its open work. Finals get their week marked.
+// The weeks from now to the end of the term, each with its open work. Exam weeks are marked.
 function weeksAhead(term, todo) {
   const today = addDays(now(), 0);
   const ahead = todo.filter(({ at }) => at && at >= now());
   const firstDay = term.start ? fromDay(term.start) : addDays(today, -((today.getDay() + 6) % 7)); // else Monday
-  const finals = term.finalsStart ? { from: fromDay(term.finalsStart), to: fromDay(term.finalsEnd ?? term.finalsStart) } : null;
-  const lastDay = [ahead.at(-1)?.at, finals?.to].filter(Boolean).reduce((a, b) => (a > b ? a : b), today);
+  const allExams = examWeeks(term);
+  const lastDay = [ahead.at(-1)?.at, ...allExams.map((exams) => exams.to)].filter(Boolean).reduce((a, b) => (a > b ? a : b), today);
   const count = Math.min(60, Math.max(term.start ? term.weeks : 1, Math.floor(daysBetween(firstDay, lastDay) / 7) + 1));
 
   const weeks = [];
@@ -63,17 +63,17 @@ function weeksAhead(term, todo) {
     const from = addDays(firstDay, 7 * (n - 1));
     const to = addDays(from, 6);
     if (to < today) continue;
-    const isFinals = finals && finals.from <= to && finals.to >= from;
-    const isFirstFinals = isFinals && finals.from >= from;
+    const exams = allExams.filter((e) => e.from <= to && e.to >= from);
+    const startingHere = exams.filter((e) => e.from >= from).map((e) => e.kind);
     weeks.push({
       isWeek: true,
       isNow: from <= today,
       name: term.start ? `Week ${n}` : range(from, to),
       title: `${term.start ? `Week ${n}, ` : ''}${range(from, to)}${from <= today ? ', this week' : ''}`,
-      finals: isFinals ? `Finals ${range(finals.from, finals.to)}` : null,
+      exams: exams.map((e) => `${e.name} ${range(e.from, e.to)}`).join(', '),
       rows: [
         ...ahead.filter(({ at }) => at >= from && at < addDays(to, 1)),
-        ...(isFirstFinals ? todo.filter(({ item, at }) => !at && item.kind === 'Final') : []),
+        ...todo.filter(({ item, at }) => !at && startingHere.includes(item.kind)), // exams without their own date yet
       ],
     });
   }
@@ -87,7 +87,7 @@ function sectionRows(section) {
     h('tr', { class: `group ${section.isNow ? 'on' : ''}` },
       h('th', { colspan: '5', scope: 'rowgroup' },
         h('span', { class: section.hot ? 'hot' : '' }, section.title),
-        section.finals && h('span', { class: 'finals' }, section.finals),
+        section.exams && h('span', { class: 'exams' }, section.exams),
         section.rows.length === 0 && h('span', { class: 'cs' }, 'Nothing due'))),
     section.rows.map((entry) => planRow(entry, section.hot)));
 }
@@ -135,7 +135,7 @@ function weekLoad(weeks) {
       h('caption', { class: 'hidden' }, 'Points due in each week, all courses together'),
       h('tbody', {}, weeks.map((week, i) => h('tr', {},
         h('th', { scope: 'row' }, week.name),
-        h('td', { class: 'bar-cell' }, bar(loads[i] / most, week.finals ? 'deep' : '')),
+        h('td', { class: 'bar-cell' }, bar(loads[i] / most, week.exams ? 'deep' : '')),
         h('td', { class: 'n' }, loads[i] > 0 ? short(Math.round(loads[i] * 10) / 10) : '–'))))),
     h('p', { class: 'cs' }, 'All courses added together. The darker bars are exam weeks.'));
 }

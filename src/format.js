@@ -32,6 +32,13 @@ export function range(from, to) {
   return `${from.getDate()}${sameMonth ? '' : ` ${MONTHS[from.getMonth()]}`}–${end}`;
 }
 
+// The exam weeks of a term that have a date, in order. Without an end, the first day is all we know.
+export function examWeeks(term) {
+  return [['Midterm', 'Midterms', term.midtermsStart, term.midtermsEnd], ['Final', 'Finals', term.finalsStart, term.finalsEnd]]
+    .filter(([, , start]) => start)
+    .map(([kind, name, start, end]) => ({ kind, name, start, from: fromDay(start), to: fromDay(end ?? start) }));
+}
+
 // "Fri 16 Apr" or "Fri 16 Apr, 18:00"
 export function dueText(due) {
   const at = dueTime(due);
