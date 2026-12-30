@@ -112,4 +112,9 @@ IndexedDB `score-planner`: store `state` (one record) and `snapshots` (one per d
 - **Data** `#/data`: import a sheet (paste or CSV, preview, choose or create the course), backup, restore, snapshots, erase. Says where the data lives.
 - First run: "Import a sheet", "Set up a term", "Look around with sample data". Sample data is labelled everywhere and one click removes it.
 
+## Themes
+
+Light and dark, chosen as System (default), Light or Dark. `src/theme.js` sets `data-theme` on `<html>` before the first paint. All colours are variables in `src/style.css`, defined once per theme. The choice lives in `localStorage`, never in the state or a backup.
+Squares: in both themes a stronger score stands out more from the page. That means darker greens on light and brighter greens on dark, so the scale is not simply inverted. `tests/ui-theme.test.js` checks that order and a contrast of 4.5:1 for all text.
+
 Rules: say "waiting", never "missing". Estimates are labelled. No streaks, no guilt, no exclamation marks. Text from the user goes in through `textContent` only. Strict CSP `<meta>` with `default-src 'self'` and no inline script. Keyboard and screen-reader usable, visible focus, contrast 4.5:1, `prefers-reduced-motion` respected. Dates `Wed 14 Apr`, 24-hour time.

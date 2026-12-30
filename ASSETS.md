@@ -11,8 +11,8 @@
 | `assets/icon-maskable-512.png` | Full-bleed app icon. The squares stay inside the central 80% circle. |
 | `assets/apple-touch-icon.png` | 180 x 180, opaque. |
 | `assets/social.png` | 1200 x 630 link preview. The courses and scores are invented. |
-| `assets/icons.svg` | 30 symbols, `i-NAME`. They take the text colour: `<svg width="20" height="20" aria-hidden="true"><use href="assets/icons.svg#i-add"/></svg>` |
-| `assets/empty-scores.svg`, `assets/empty-plan.svg`, `assets/empty-past.svg` | Empty-state drawings, 240 x 140, transparent background. |
+| `assets/icons.svg` | 33 symbols, `i-NAME`. They take the text colour: `<svg width="20" height="20" aria-hidden="true"><use href="assets/icons.svg#i-add"/></svg>` |
+| `assets/empty-scores.svg`, `assets/empty-plan.svg`, `assets/empty-past.svg` | Empty-state drawings, 240 x 140, transparent background. Each has a `-dark` version with the colours of the dark theme. |
 | `assets/fonts/` | Barlow Semi Condensed and its licence. Load `fonts.css`. |
 | `manifest.webmanifest` | Web app manifest. All URLs are relative. |
 

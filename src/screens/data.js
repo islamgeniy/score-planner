@@ -19,7 +19,7 @@ export function dataScreen() {
     header('Data', { about: ['Everything is stored in this browser only. There is no account and nothing is sent anywhere.'] }),
     h('div', { class: 'split' },
       h('div', { class: 'stack' }, importPart(ui.importing)),
-      h('div', { class: 'side' }, backupPart(), snapshotPart(), removePart())),
+      h('div', { class: 'side' }, backupPart(), appearancePart(), snapshotPart(), removePart())),
   ];
 }
 
@@ -208,6 +208,18 @@ function restoreFrom(checked, name) {
   });
 }
 
+// -------------------------------------------------------------- Appearance
+
+const THEMES = [['system', 'System', 'screen'], ['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']];
+
+function appearancePart() {
+  return h('section', {},
+    h('h2', { id: 'appearance' }, 'Appearance'),
+    h('fieldset', { class: 'pick', 'aria-labelledby': 'appearance' }, THEMES.map(([value, label, symbol]) => h('label', {},
+      h('input', { type: 'radio', name: 'theme', id: `theme-${value}`, value, checked: theme.choice() === value, onchange: () => theme.set(value) }),
+      icon(symbol, 'small'), label))));
+}
+
 // --------------------------------------------------------------- Snapshots
 
 async function loadSnapshots() {
@@ -256,6 +268,7 @@ function eraseEverything() {
       } catch {
         return say('Nothing was erased, because the browser did not allow it.', true);
       }
+      theme.set('system');
       Object.assign(ui, { selected: null, draft: '', row: null, importing: null, snapshots: null });
       location.hash = '#/';
       adopt(null);

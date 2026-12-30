@@ -2,14 +2,14 @@
 // so a new version arrives as soon as there is a connection. Fonts and images come from the cache.
 // Raise VERSION whenever a file in assets/ changes.
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `score-planner-${VERSION}`;
 
 const WEIGHTS = ['400', '500', '600', '700'];
 const FILES = [
   './',
   'manifest.webmanifest',
-  'src/style.css',
+  'src/style.css', 'src/theme.js',
   'src/main.js', 'src/core.js', 'src/store.js', 'src/app.js', 'src/dom.js', 'src/format.js', 'src/words.js',
   'src/ui.js', 'src/dialogs.js', 'src/ladder.js', 'src/notify.js', 'src/sample.js',
   'src/screens/start.js', 'src/screens/scores.js', 'src/screens/course.js', 'src/screens/plan.js',
@@ -18,6 +18,7 @@ const FILES = [
   ...WEIGHTS.flatMap((w) => [`assets/fonts/barlow-semi-condensed-${w}.woff2`, `assets/fonts/barlow-semi-condensed-${w}-ext.woff2`]),
   'assets/icons.svg', 'assets/logo.svg', 'assets/favicon.svg', 'assets/icon-192.png',
   'assets/empty-scores.svg', 'assets/empty-plan.svg', 'assets/empty-past.svg',
+  'assets/empty-scores-dark.svg', 'assets/empty-plan-dark.svg', 'assets/empty-past-dark.svg',
 ];
 
 self.addEventListener('install', (event) => {

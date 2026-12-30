@@ -42,6 +42,10 @@ export function svg(tag, attributes = {}, ...children) {
 export const icon = (name, size = '') => svg('svg', { class: `icon ${size}`.trim(), 'aria-hidden': 'true' },
   svg('use', { href: `assets/icons.svg#i-${name}` }));
 
+// A drawing for an empty screen. Both versions are in the page and style.css shows the one for the theme.
+export const drawing = (name) => [['', 'for-light'], ['-dark', 'for-dark']].map(([end, look]) =>
+  h('img', { src: `assets/empty-${name}${end}.svg`, class: look, alt: '', width: '240', height: '140' }));
+
 export const bold = (...children) => h('b', {}, ...children);
 
 export function options(choices, selected) {

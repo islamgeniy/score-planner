@@ -87,7 +87,15 @@ function drawRail(page) {
   rail.replaceChildren(
     h('a', { class: 'mark', href: '#/', 'aria-label': 'Score Planner, home' }, h('img', { src: 'assets/logo.svg', alt: '', width: '32', height: '32' })),
     ...PAGES.map((p) => h('a', { class: p.path === page.path ? 'tab on' : 'tab', href: p.path, 'aria-current': p.path === page.path ? 'page' : null }, icon(p.symbol, 'large'), p.title)),
+    themeSwitch(),
     ...(hasSample() ? [h('div', { class: 'end' }, h('span', {}, 'Sample data'), h('button', { type: 'button', id: 'remove-sample', 'aria-label': 'Remove the sample data', onclick: dropSample }, 'Remove'))] : []));
+}
+
+// The quick switch. It goes to the other theme, and Data can go back to following the system.
+function themeSwitch() {
+  const other = theme.shown() === 'dark' ? 'light' : 'dark';
+  return h('button', { type: 'button', class: 'tab theme', id: 'theme-switch', 'aria-label': `Use the ${other} theme`, onclick: () => theme.set(other) },
+    icon(other === 'dark' ? 'moon' : 'sun', 'large'), other === 'dark' ? 'Dark' : 'Light');
 }
 
 // ------------------------------------------------- The message at the bottom
@@ -133,6 +141,13 @@ const isTyping = (target) => target.matches?.('input:not([type=checkbox]), texta
 // The address holds the screen, so the skip link moves the focus without changing it.
 document.getElementById('skip').addEventListener('click', (event) => { event.preventDefault(); main.focus(); });
 window.addEventListener('hashchange', onRoute);
+window.addEventListener('themechange', () => { // the colours change by themselves, only the two switches need an update
+  const hadFocus = document.activeElement?.id === 'theme-switch';
+  drawRail(currentPage());
+  if (hadFocus) document.getElementById('theme-switch').focus();
+  const picked = document.getElementById(`theme-${theme.choice()}`);
+  if (picked) picked.checked = true;
+});
 window.addEventListener('pointerdown', () => { pointerIsDown = true; }, true);
 for (const end of ['pointerup', 'pointercancel', 'blur']) window.addEventListener(end, () => { pointerIsDown = false; }, true);
 window.addEventListener('keydown', (event) => {

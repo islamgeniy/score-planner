@@ -29,6 +29,10 @@ There is nothing to install.
 - The first change of each day keeps a snapshot of the data from before it, for 14 days.
 - Backup files end in `.scores.json`. Git ignores them, so your scores do not end up in this repository.
 
+## Light and dark
+
+The app follows your system. The switch at the bottom of the menu changes it, and **Data > Appearance** can go back to following the system. The choice is kept on each device and is not part of a backup.
+
 ## Import a spreadsheet
 
 Copy the table of one course and paste it in **Data**. It needs the columns `Component`, `Score`, `Max Score` and `Weight`. Other columns are ignored, and `7,5` and `30,0%` are read correctly.
@@ -44,6 +48,7 @@ The page can notify you only while it is open. For everything else, download the
 | `src/core.js` | All the score maths. Pure functions, no page and no storage. Start here. |
 | `src/store.js` | Saving, snapshots and backup files |
 | `src/app.js` | The current data, changes and undo |
+| `src/theme.js` | Light or dark, set before the page is painted |
 | `src/screens/` | One file per screen |
 | `src/sample.js` | The invented sample data |
 | `sw.js` | Offline use |

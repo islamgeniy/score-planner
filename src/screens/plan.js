@@ -2,7 +2,7 @@
 
 import { EPS, dueTime, itemPoints, weekOf } from '../core.js';
 import { activeTerm, change, courseCode, itemIn, now, redraw } from '../app.js';
-import { h, icon } from '../dom.js';
+import { drawing, h, icon } from '../dom.js';
 import { addDays, daysBetween, dueText, fromDay, plural, points, range, short } from '../format.js';
 import { editTerm, joinDue } from '../dialogs.js';
 import { button, header, mini, noTerm, ui } from '../ui.js';
@@ -32,7 +32,7 @@ export function planScreen() {
       actions: [button('Edit term dates', () => editTerm(term), { kind: 'two', symbol: 'calendar', id: 'edit-term' })],
     }),
     entries.length === 0
-      ? h('section', { class: 'empty' }, h('img', { src: 'assets/empty-plan.svg', alt: '', width: '240', height: '140' }), h('p', {}, 'Nothing is open. Add items with due dates to a course and they appear here.'), h('a', { class: 'btn', href: '#/' }, 'All courses'))
+      ? h('section', { class: 'empty' }, drawing('plan'), h('p', {}, 'Nothing is open. Add items with due dates to a course and they appear here.'), h('a', { class: 'btn', href: '#/' }, 'All courses'))
       : h('div', { class: 'split' },
         h('div', { class: 'x' }, h('table', { class: 'plan' },
           h('caption', { class: 'hidden' }, `Open work of ${term.name} by week`),

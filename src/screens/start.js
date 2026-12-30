@@ -2,7 +2,7 @@
 
 import { adopt, getState, now, say } from '../app.js';
 import * as store from '../store.js';
-import { h } from '../dom.js';
+import { drawing, h } from '../dom.js';
 import { editCourse, editTerm } from '../dialogs.js';
 import { sampleState } from '../sample.js';
 import { button, header } from '../ui.js';
@@ -12,7 +12,7 @@ export function firstRun() {
   return [
     header('Score Planner'),
     h('section', { class: 'start' },
-      h('img', { src: 'assets/empty-scores.svg', alt: '', width: '240', height: '140' }),
+      drawing('scores'),
       h('h2', {}, hasPast ? 'No term is in use' : 'Start with your scores'),
       h('p', {}, 'Enter each score as you get it. The table shows what is secured, what you can still reach and what you need on the rest.'),
       choice('Import a sheet', 'Paste a table with Component, Score, Max Score and Weight.', h('a', { class: 'btn', href: '#/data' }, 'Import a sheet')),
@@ -36,7 +36,7 @@ export function emptyTerm(term) {
   return [
     header(term.name, { termTitle: true }),
     h('section', { class: 'start' },
-      h('img', { src: 'assets/empty-scores.svg', alt: '', width: '240', height: '140' }),
+      drawing('scores'),
       h('h2', {}, 'No courses yet'),
       choice('Add a course', 'Type its name and credits, then its items and weights.', button('Add a course', () => editCourse(null), { id: 'add-first' })),
       choice('Import a sheet', 'One table becomes one course.', h('a', { class: 'btn two', href: '#/data' }, 'Import a sheet'))),

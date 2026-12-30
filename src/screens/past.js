@@ -2,7 +2,7 @@
 
 import { LETTERS, POINTS, gpa, lessons } from '../core.js';
 import { activeTerm, change, courseIn, getState, newCourse, newTerm, termIn } from '../app.js';
-import { h, icon, options } from '../dom.js';
+import { drawing, h, icon, options } from '../dom.js';
 import { askFirst, openForm } from '../dialogs.js';
 import { listText, plural, tenth, whole } from '../format.js';
 import { button, header, mini } from '../ui.js';
@@ -26,7 +26,7 @@ export function pastScreen() {
       ],
     }),
     finished.length === 0
-      ? h('section', { class: 'empty' }, h('img', { src: 'assets/empty-past.svg', alt: '', width: '240', height: '140' }), h('p', {}, 'No finished terms yet. Archive a term when it ends, or type in an old one with its letters only.'))
+      ? h('section', { class: 'empty' }, drawing('past'), h('p', {}, 'No finished terms yet. Archive a term when it ends, or type in an old one with its letters only.'))
       : h('div', { class: 'split' },
         h('div', { class: 'stack' }, finished.map(termPart)),
         h('div', { class: 'side' }, gpaByTerm(finished), lessonsPart(finished))),
