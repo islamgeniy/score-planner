@@ -2,7 +2,7 @@
 // so a new version arrives as soon as there is a connection. Fonts and images come from the cache.
 // Raise VERSION whenever a file in assets/ changes.
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `score-planner-${VERSION}`;
 
 const WEIGHTS = ['400', '500', '600', '700'];
@@ -44,8 +44,8 @@ async function networkFirst(request) {
   const cache = await caches.open(CACHE);
   const key = request.mode === 'navigate' ? './' : request;
   try {
-    // "no-cache" asks the server whether the file changed, so scripts of two versions never mix for long.
-    const answer = await fetch(request.mode === 'navigate' ? request : new Request(request, { cache: 'no-cache' }));
+    // "no-cache" asks the server whether the file changed, so the page and its scripts are of one version.
+    const answer = await fetch(request.url, { cache: 'no-cache' });
     if (answer.ok) await cache.put(key, answer.clone());
     return answer;
   } catch (problem) {

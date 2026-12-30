@@ -1,5 +1,6 @@
 // Starts the app: loads the data, picks the screen for the address and draws it.
 
+import './theme.js';
 import { adopt, clearNote, getNote, getState, hasSample, now, onDraw, redraw, say, undo } from './app.js';
 import { h, icon } from './dom.js';
 import { dropSample } from './dialogs.js';

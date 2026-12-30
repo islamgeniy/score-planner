@@ -51,3 +51,10 @@ test('the theme is set before the first paint, and matches the bar', () => {
   assert.ok(page.indexOf('src="src/theme.js"') < page.indexOf('src/style.css'));
   for (const name of ['light', 'dark']) assert.ok(read('src/theme.js').includes(`${name}: '${themes[name].rail}'`), name);
 });
+
+// After an update a browser may keep an old index.html for some minutes and load the new scripts with it.
+test('the new scripts also work with an older saved page', () => {
+  assert.match(read('src/main.js'), /^import '\.\/theme\.js';$/m);
+  assert.match(read('src/theme.js'), /globalThis\.theme \?\?= /);
+  assert.match(read('sw.js'), /fetch\(request\.url, \{ cache: 'no-cache' \}\)/);
+});

@@ -1,8 +1,9 @@
 // Light or dark. This runs in <head> before the first paint, so the page never flashes the wrong colours.
-// It is a plain script and not a module, because modules only run after the page is there.
+// index.html loads it as a plain script, because modules only run after the page is there.
+// main.js imports it too: after an update, a browser may still show an older saved index.html without it.
 // The choice belongs to this device, so it is kept apart from the scores and is not in backups.
 
-globalThis.theme = (() => {
+globalThis.theme ??= (() => {
   const KEY = 'score-planner-theme';
   const BAR = { light: '#17493a', dark: '#132b22' }; // the browser's own bar, same as --rail in style.css
   const system = matchMedia('(prefers-color-scheme: dark)');
