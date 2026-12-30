@@ -137,7 +137,7 @@ function weekLoad(weeks) {
         h('th', { scope: 'row' }, week.name),
         h('td', { class: 'bar-cell' }, bar(loads[i] / most, week.exams ? 'deep' : '')),
         h('td', { class: 'n' }, loads[i] > 0 ? short(Math.round(loads[i] * 10) / 10) : '–'))))),
-    h('p', { class: 'cs' }, 'All courses added together. The darker bars are exam weeks.'));
+    h('p', { class: 'cs' }, 'All courses added together. Exam weeks have the stronger colour.'));
 }
 
 export function bar(share, look = '') {
