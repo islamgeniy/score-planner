@@ -1,0 +1,14 @@
+{
+  "name": "score-planner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A score table, planner and reminder for one student. Runs in the browser, keeps the data there.",
+  "scripts": {
+    "test": "node --test",
+    "start": "node tools/serve.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

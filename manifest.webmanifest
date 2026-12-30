@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Score Planner",
+  "short_name": "Scores",
+  "description": "Record scores, see what is secured, and plan what each course still needs. Data stays in this browser.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#17493a",
+  "background_color": "#eef3ee",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
